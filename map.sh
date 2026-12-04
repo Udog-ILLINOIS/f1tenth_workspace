@@ -12,8 +12,8 @@
 # tracks/<track>/ folder is renamed to tracks/<track>_<date of its map>/ (nothing is deleted).
 set -euo pipefail
 root="$(cd "$(dirname "$0")" && pwd)"
-compose=(docker compose -f "$root/planners/sigrobotics/docker-compose.yml")
-tracks="$root/planners/sigrobotics/ws/tracks"
+compose=(docker compose -f "${STACK_DIR:-$root/planners/sigrobotics}/docker-compose.yml")
+tracks="${STACK_DIR:-$root/planners/sigrobotics}/ws/tracks"
 
 "$root/autodrive.sh" ctl status 2>/dev/null | grep -q '"connected":true' \
   || { echo "sim not connected to a bridge: run ./getup.sh first" >&2; exit 1; }

@@ -76,10 +76,25 @@ save_out() {   # the race folder into data/ (once)
   mkdir -p "$(dirname "$final")" && mv "$out" "$final" && rmdir "$(dirname "$out")" 2>/dev/null; out=$final
 }
 
+# every racing driver's bridge must run on the sim's clock: a car-2 bridge started without use_sim_time ran
+# that car's whole stack on the wall clock through a day of races (2026-12-03)
+for k in $active; do
+  ( source "$root/autodrive/driver_env.sh" "$k"; "${compose[@]}" exec -T ros bash -c \
+      "source /opt/ros/humble/setup.bash; ros2 param get /fast_bridge use_sim_time" 2>/dev/null ) | grep -q True \
+    || { echo "driver $k's bridge is not on the sim's clock (no use_sim_time): stop it and run ./getup.sh --driver $k again" >&2; exit 1; }
+done
+
 echo "== holding $cars cars and putting them on the grid"
 ctl hold >/dev/null
 ctl grid >/dev/null   # every car's reset pose on its grid slot (an earlier ghost race may have stacked them)
 for k in $(seq 1 "$cars"); do ctl resetcar "$k" >/dev/null; done
+# solo (--only): the parked cars are ghosts for the run, so the driving car neither hits nor sees them (a solid
+# car parked 0.2 m from the raceline was driven into, and MCL lost itself passing close to it, 2026-12-03)
+ghost_restore=
+if [ -n "$only" ] && [ "$cars" -gt 1 ] && ctl cars | json "d['ghost']" | grep -q False; then
+  ctl ghost on >/dev/null; ghost_restore=off
+  echo "== solo: the other cars are ghosts for this run"
+fi
 stacked=0
 # stack the cars on car 1's spot only when they cannot touch AND the lidars cannot see them: a lidar that
 # sees the other cars would start inside one and see a wall all around
@@ -127,6 +142,7 @@ stop() {
   wait 2>/dev/null || true
   ctl hold off >/dev/null 2>&1 || true   # never leave the sim holding cars (ctl start is not needed after)
   [ -z "${lidar_cars_restore:-}" ] || ctl lidarcars on >/dev/null 2>&1 || true
+  [ -z "${ghost_restore:-}" ] || ctl ghost off >/dev/null 2>&1 || true
   [ "${stacked:-0}" = 0 ] || ctl grid >/dev/null 2>&1 || true   # reset poses back on the grid slots
   save_out || true
 }

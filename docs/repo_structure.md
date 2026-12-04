@@ -58,6 +58,12 @@ F1Tenth/  ───────────────────────�
 │   │       teleop hold keys; not PR'd. test_pr15_gap_follow, classical_overtaking deleted 2026-10-27;
 │   │       mcl_merge (local) and pp_adaptive_lookahead (merged into main) deleted 2026-10-29
 │   │       stash@{0}: overtaking idea, now committed as overtaking_mintime_segment 4f7c1ca (kept as backup)
+│   │       agent team (2026-12-03, local only, not pushed): worktrees in ../F1Tenth_worktrees/ (outside this repo):
+│   │         roboracer_refiner (refiner/main: planner/controller/localizer blocks), roboracer_design (design/main:
+│   │         PR #30 + Neev Makin's spliner/tracker/predictive-spliner planning commits + guards), roboracer_review
+│   │         (detached, PR checkouts), roboracer_test (tester: pr31/pr32 = SIGRobotics PR heads), roboracer_designtest
+│   │         and roboracer_refinertest (detached, tester builds). wip/snapshot_20261203 = 6f33b94 + the then-uncommitted
+│   │         checkout changes (base of refiner/main and design/main). Coordination: F1Tenth/.agents/ (git-excluded)
 │   │       stash@{1}: older WIP (segments, teleop, docs)
 │   └── forzaeth/
 │       ├── autodrive_forzaeth/               your files, committed

@@ -38,7 +38,7 @@ if [ $# -gt 0 ] && [[ "$1" != *:=* && ! "$1" =~ ^[0-9]+$ ]]; then track=$1; shif
 if [ $# -gt 0 ] && [[ "$1" =~ ^[0-9]+$ ]]; then laps=$1; shift; fi
 sim_track=$(python3 "$root/autodrive/map_feed.py" --current)
 [ -n "$track" ] || track=$sim_track
-tracks="$root/planners/sigrobotics/ws/tracks"
+tracks="${STACK_DIR:-$root/planners/sigrobotics}/ws/tracks"
 if [ $max = true ] && [[ "$track" != *_grip ]]; then
   base=$(tr '[:upper:]' '[:lower:]' <<<"$track")   # sim names are capitalized (Porto)
   [ -f "$tracks/${base}_grip/raceline.csv" ] || { echo "--max: no '${base}_grip' raceline. Build one with" \

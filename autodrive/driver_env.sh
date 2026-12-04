@@ -3,7 +3,8 @@
 # Driver N: compose project sigrobotics_dN, host port 4566+N -> the bridge's 4567, Foxglove 8764+N, ROS domain N.
 driver=${1:-1}
 [[ "$driver" =~ ^[1-8]$ ]] || { echo "--driver must be 1-8" >&2; exit 2; }
-compose_file="$root/planners/sigrobotics/docker-compose.yml"
+stack_dir="${STACK_DIR:-$root/planners/sigrobotics}"   # STACK_DIR=<another checkout, e.g. a PR worktree> runs that checkout instead
+compose_file="$stack_dir/docker-compose.yml"
 if [ "$driver" = 1 ]; then
   compose=(docker compose -f "$compose_file"); driver_flag=
 else

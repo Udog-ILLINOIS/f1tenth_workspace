@@ -202,7 +202,9 @@ def main():
         c = cars()
         ok = not c[2]['connected'] and c[1]['connected'] and c[1]['last_frame_s'] < 0.5
         check('bridge_drop', ok, f"bridge 2 down: car 2 connected {c[2]['connected']}; car 1 connected {c[1]['connected']}, last frame {c[1]['last_frame_s']} s ago")
-        ros(2, 'ros2 launch autodrive_bridge autodrive_launch.py > /tmp/bridge.log 2>&1', background=True)
+        # back on the sim's clock like getup.sh starts it: without use_sim_time car 2's stack ran on the wall clock
+        # in every race after this test (2026-12-03)
+        ros(2, 'ros2 launch autodrive_bridge autodrive_launch.py use_sim_time:=true > /tmp/bridge.log 2>&1', background=True)
         for _ in range(30):
             time.sleep(1)
             if cars()[2]['connected']:
@@ -215,5 +217,15 @@ def main():
     sys.exit(1 if failed else 0)
 
 
+def main_restoring():
+    """main(), then the sim's Ghost and lidar-sees-cars settings as they were before the test."""
+    before = ctl('cars')
+    try:
+        main()
+    finally:
+        ctl('ghost ' + ('on' if before['ghost'] else 'off'))   # the Ghost switch also sets contact and the lidars
+        ctl('lidarcars ' + ('on' if before['lidar_sees_cars'] else 'off'))
+
+
 if __name__ == '__main__':
-    main()
+    main_restoring()
