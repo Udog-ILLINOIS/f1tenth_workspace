@@ -1,0 +1,8 @@
+1 cases
+Spline approximation: mean deviation 0.02m, maximum deviation 0.09m
+  s05.0_g1.0_k0.8 left z 2.0-7.0 Maximum_Iterations_Exceeded 800 it 78.7 s 
+  s05.0_g1.0_k0.8 left z 2.0-8.0 Maximum_Iterations_Exceeded 800 it 68.4 s 
+  s05.0_g1.0_k0.8 left z 2.0-9.0 Maximum_Iterations_Exceeded 800 it 83.2 s 
+  s05.0_g1.0_k0.8 left z 2.0-9.6 Maximum_Iterations_Exceeded 800 it 122.7 s 
+  s05.0_g1.0_k0.8 left z 3.0-8.0 Maximum_Iterations_Exceeded 800 it 71.5 s 
+  s05.0_g1.0_k0.8 left z 3.0-9.0 Maximum_Iterations_Exceeded 800 it 50.2 s 

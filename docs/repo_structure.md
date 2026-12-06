@@ -21,7 +21,9 @@ F1Tenth/  ───────────────────────�
 ├── docs/*.md                                 │  directly in f1tenth
 ├── racelines/{autodrive_roboracer,iros2026}  │
 ├── data/{raceline_comparison,archive}        ┘
+│     data/porto_overtake_reference_20261107, data/autodrive_roboracer_min_time_x0.5_20261023_005434  committed
 ├── docs/F1Tenth_Papers/                      ✗ local only
+├── data/head_to_head/                        ✗ local only (644 MB two-car race logs, too big for git)
 │
 ├── autodrive/
 │   ├── simulator_multitrack/                 ✗ local only ◄── ./autodrive.sh fetch ── AutoDRIVE  release f1tenth_multitrack_v3 (f3b447a)
@@ -65,6 +67,12 @@ F1Tenth/  ───────────────────────�
 │   │         and roboracer_refinertest (detached, tester builds). wip/snapshot_20261203 = 6f33b94 + the then-uncommitted
 │   │         checkout changes (base of refiner/main and design/main). Coordination: F1Tenth/.agents/ (git-excluded)
 │   │       stash@{1}: older WIP (segments, teleop, docs)
+│   │       2026-12-05: fork main e193f05 = 6f33b94 + club PRs #28-#33 with review fixes (SIGRobotics #34 merged it;
+│   │         #29/#31 closed as superseded). Submodule pointer -> e193f05. Local main ref and checkout still on
+│   │         6f33b94 + uncommitted changes (same tree as wip/snapshot_20261203).
+│   │       2026-12-06: pushed to the fork as backup branches (not PR'd): design/main f8a257b (FSDP planner,
+│   │         planner:=fsdp, spliner fixes), refiner/main de9e4b9 (planner registry), refiner/control_fixes 6d8cefb,
+│   │         refiner/review_fixes 7697820. Not yet folded onto fork main.
 │   └── forzaeth/
 │       ├── autodrive_forzaeth/               your files, committed
 │       ├── race_stack/ ═══ submodule ═══════════════════► ForzaETH  (ros2-humble)  +2 fixes ──► ForzaETH/race_stack

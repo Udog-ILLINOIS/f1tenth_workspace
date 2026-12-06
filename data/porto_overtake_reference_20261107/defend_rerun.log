@@ -1,0 +1,21 @@
+19 cases
+[1/19] h1_braking_in65_k0.7 us -0.000 s; no pass; 11 tries, 427 s
+[2/19] h1_braking_rl_k0.7 us +0.000 s; no pass; 11 tries, 434 s
+[3/19] h1_braking_in45_k0.7 us -0.034 s; no pass; 11 tries, 462 s
+[4/19] h1_braking_inx45_k0.7 us +0.221 s; no pass; 13 tries, 422 s
+[5/19] h2_braking_in45_k0.7 us +0.000 s; no pass; 13 tries, 473 s
+[6/19] h2_braking_rl_k0.7 us +0.000 s; no pass; 13 tries, 556 s
+[7/19] h1_straight_rl_k0.8 us +0.000 s; no pass; 6 tries, 249 s
+[8/19] h2_braking_in65_k0.7 us +0.000 s; no pass; 13 tries, 540 s
+[9/19] h1_braking_rl_k0.8 us +0.000 s; no pass; 6 tries, 225 s
+[10/19] h2_braking_inx45_k0.7 us +0.012 s; no pass; 15 tries, 656 s
+[11/19] h1_braking_in45_k0.8 us -0.034 s; no pass; 6 tries, 231 s
+[12/19] h1_braking_in65_k0.8 us -0.000 s; no pass; 6 tries, 238 s
+[13/19] h1_straight_in45_k0.9 us +0.030 s; no pass; 1 tries, 83 s
+[14/19] h1_braking_inx45_k0.9 us +0.221 s; no pass; 1 tries, 52 s
+[15/19] h1_straight_in65_k0.9 us +0.012 s; no pass; 1 tries, 91 s
+[16/19] h2_sweeper_in45_k0.9 us +0.057 s; no pass; 1 tries, 101 s
+[17/19] h2_sweeper_inx45_k0.9 us +0.069 s; no pass; 1 tries, 69 s
+[18/19] h1_braking_inx45_k0.8 us +0.221 s; no pass; 7 tries, 282 s
+[19/19] h2_sweeper_wide_k0.9 us +0.167 s; no pass; 1 tries, 59 s
+Spline approximation: mean deviation 0.02m, maximum deviation 0.09m

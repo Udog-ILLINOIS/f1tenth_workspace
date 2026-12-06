@@ -63,7 +63,7 @@ elif [ "$track" != "$sim_track" ]; then   # race.sh drives this track's raceline
   fi
 fi
 
-race_nodes='^/usr/bin/python3 /opt/ros/humble/bin/ros2 launch control race.launch.py'
+race_nodes='^/usr/bin/python3 /opt/ros/humble/bin/ros2 launch (control race\.launch\.py|planning predictive_race\.launch\.py)'
 # SIGINT to the launch process alone reaches no node (they get SIGTERM only 5 s later, still driving),
 # so signal its nodes (its children) as well
 kill_race="for p in \$(pgrep -f '$race_nodes'); do pkill -INT -P \$p; kill -INT \$p; done"
@@ -159,8 +159,24 @@ if [ $max = true ]; then
 else
   adapter_accel 2.5
 fi
-echo "== race $track${laps:+, $laps laps}: speed:=$speed localizer:=mcl avoid:=$avoid ${args[*]-}"
+# --chain: the chain's launch gets localizer:=mcl unless the args give one (the same default as the stack's)
+chain_loc=(localizer:=mcl)
+for a in ${args[@]+"${args[@]}"}; do [[ "$a" == localizer:=* ]] && chain_loc=(); done
+if [ -n "${CHAIN_LAUNCH:-}" ]; then   # race_cars.sh --chain: this driver runs the chain's own launch
+  echo "== race $track${laps:+, $laps laps}: $CHAIN_LAUNCH speed_scale:=$speed ${chain_loc[*]-} ${args[*]-}"
+else
+  echo "== race $track${laps:+, $laps laps}: speed:=$speed localizer:=mcl avoid:=$avoid ${args[*]-}"
+fi
 watcher=; [ -n "$laps" ] && { watch_laps & watcher=$!; }
-tty=(); [ -t 0 ] || tty=(-T)
-"${compose[@]}" exec ${tty[@]+"${tty[@]}"} ros bash -c 'exec scripts/race.sh "$@"' race "$track" \
-  speed_scale:="$speed" localizer:=mcl avoid:="$avoid" ${args[@]+"${args[@]}"} || true
+# the race runs in the background and go.sh waits for it: bash runs a trap only when its foreground
+# command ends, so a SIGINT to go.sh while a foreground exec ran would wait for the race to finish.
+# A backgrounded exec gets no terminal (-T): nothing reads the race's stdin, and docker refuses -t there.
+if [ -n "${CHAIN_LAUNCH:-}" ]; then   # race_cars.sh --chain: this driver runs its own launch (the design chain), args as given
+  "${compose[@]}" exec -T ros bash -c 'source /opt/ros/humble/setup.bash; source install/setup.bash; exec ros2 launch "$@"' chain $CHAIN_LAUNCH \
+    "track:=$track" "speed_scale:=$speed" ${chain_loc[@]+"${chain_loc[@]}"} ${args[@]+"${args[@]}"} &
+else
+  "${compose[@]}" exec -T ros bash -c 'exec scripts/race.sh "$@"' race "$track" \
+    speed_scale:="$speed" localizer:=mcl avoid:="$avoid" ${args[@]+"${args[@]}"} &
+fi
+race_pid=$!
+wait "$race_pid" || true

@@ -1,0 +1,91 @@
+{
+  "raceline": "autodrive_roboracer_min_time_x0.5",
+  "laps_completed": 6,
+  "valid_laps": 6,
+  "crashes": 0,
+  "best_lap_s": 12.188,
+  "best_lap_is_flying": true,
+  "mean_lap_s": 12.232,
+  "std_lap_s": 0.036,
+  "max_speed_mps": 3.665,
+  "mean_speed_mps": 2.228,
+  "min_wall_dist_m": 0.016,
+  "laps": [
+    {
+      "lap": 1,
+      "lap_time_s": 12.217,
+      "valid": 1,
+      "start": "standing",
+      "crashes": 0,
+      "max_speed_mps": 3.665,
+      "mean_speed_mps": 2.238,
+      "min_wall_dist_m": 0.016,
+      "distance_m": 27.39,
+      "sim_lap_time_s": 29.869199752807617
+    },
+    {
+      "lap": 2,
+      "lap_time_s": 12.188,
+      "valid": 1,
+      "start": "flying",
+      "crashes": 0,
+      "max_speed_mps": 3.633,
+      "mean_speed_mps": 2.223,
+      "min_wall_dist_m": 0.035,
+      "distance_m": 27.33,
+      "sim_lap_time_s": 12.193300247192383
+    },
+    {
+      "lap": 3,
+      "lap_time_s": 12.268,
+      "valid": 1,
+      "start": "flying",
+      "crashes": 0,
+      "max_speed_mps": 3.643,
+      "mean_speed_mps": 2.238,
+      "min_wall_dist_m": 0.049,
+      "distance_m": 27.37,
+      "sim_lap_time_s": 12.223299980163574
+    },
+    {
+      "lap": 4,
+      "lap_time_s": 12.19,
+      "valid": 1,
+      "start": "flying",
+      "crashes": 0,
+      "max_speed_mps": 3.652,
+      "mean_speed_mps": 2.198,
+      "min_wall_dist_m": 0.041,
+      "distance_m": 27.29,
+      "sim_lap_time_s": 12.237299919128418
+    },
+    {
+      "lap": 5,
+      "lap_time_s": 12.259,
+      "valid": 1,
+      "start": "flying",
+      "crashes": 0,
+      "max_speed_mps": 3.641,
+      "mean_speed_mps": 2.224,
+      "min_wall_dist_m": 0.036,
+      "distance_m": 27.4,
+      "sim_lap_time_s": 12.242300033569336
+    },
+    {
+      "lap": 6,
+      "lap_time_s": 12.257,
+      "valid": 1,
+      "start": "flying",
+      "crashes": 0,
+      "max_speed_mps": 3.643,
+      "mean_speed_mps": 2.25,
+      "min_wall_dist_m": 0.05,
+      "distance_m": 27.39,
+      "sim_lap_time_s": 12.239299774169922
+    }
+  ],
+  "crash_events": [],
+  "track": "autodrive_roboracer",
+  "line": "min_time",
+  "speed_scaling": 0.5
+}

@@ -1,0 +1,69 @@
+66 cases
+[1/66] s00.0_g1.0_k0.8 cached
+[2/66] s00.0_g1.0_k0.9 cached
+[3/66] s00.0_g1.0_k0.7 cached
+[4/66] s00.0_g2.0_k0.8 cached
+[5/66] s00.0_g2.0_k0.9 cached
+[6/66] s00.0_g2.0_k0.7 cached
+[7/66] s02.5_g1.0_k0.8 cached
+[8/66] s02.5_g1.0_k0.7 cached
+[9/66] s02.5_g1.0_k0.9 cached
+[10/66] s02.5_g2.0_k0.7 cached
+[11/66] s02.5_g2.0_k0.9 cached
+[12/66] s02.5_g2.0_k0.8 cached
+[13/66] s05.0_g1.0_k0.9 cached
+[14/66] s05.0_g1.0_k0.8 cached
+[15/66] s05.0_g1.0_k0.7 cached
+[16/66] s05.0_g2.0_k0.9 cached
+[17/66] s05.0_g2.0_k0.8 cached
+[18/66] s05.0_g2.0_k0.7 cached
+[19/66] s07.5_g1.0_k0.9 cached
+[20/66] s07.5_g1.0_k0.8 cached
+[21/66] s07.5_g1.0_k0.7 cached
+[22/66] s07.5_g2.0_k0.9 cached
+[23/66] s07.5_g2.0_k0.8 cached
+[24/66] s07.5_g2.0_k0.7 cached
+[25/66] s10.0_g1.0_k0.9 cached
+[26/66] s10.0_g1.0_k0.8 cached
+[27/66] s10.0_g1.0_k0.7 cached
+[28/66] s10.0_g2.0_k0.9 cached
+[29/66] s10.0_g2.0_k0.8 cached
+[30/66] s10.0_g2.0_k0.7 cached
+[31/66] s12.5_g1.0_k0.9 cached
+[32/66] s12.5_g1.0_k0.8 cached
+[33/66] s12.5_g1.0_k0.7 cached
+[34/66] s12.5_g2.0_k0.9 cached
+[35/66] s12.5_g2.0_k0.8 cached
+[36/66] s15.0_g1.0_k0.9 cached
+[37/66] s12.5_g2.0_k0.7 cached
+[38/66] s15.0_g1.0_k0.8 cached
+[39/66] s15.0_g2.0_k0.9 cached
+[40/66] s15.0_g1.0_k0.7 cached
+[41/66] s15.0_g2.0_k0.8 cached
+[42/66] s15.0_g2.0_k0.7 cached
+[43/66] s17.5_g1.0_k0.9 cached
+[44/66] s17.5_g1.0_k0.8 cached
+[45/66] s17.5_g2.0_k0.9 cached
+[46/66] s17.5_g1.0_k0.7 cached
+[47/66] s17.5_g2.0_k0.8 cached
+[48/66] s17.5_g2.0_k0.7 cached
+[49/66] s20.0_g1.0_k0.9 cached
+[50/66] s20.0_g1.0_k0.8 cached
+[51/66] s20.0_g1.0_k0.7 cached
+[52/66] s20.0_g2.0_k0.9 cached
+[53/66] s20.0_g2.0_k0.8 cached
+[54/66] s20.0_g2.0_k0.7 cached
+[55/66] s22.5_g1.0_k0.9 cached
+[56/66] s22.5_g1.0_k0.8 cached
+[57/66] s22.5_g1.0_k0.7 cached
+[58/66] s22.5_g2.0_k0.9 cached
+[59/66] s25.0_g1.0_k0.9 cached
+[60/66] s25.0_g1.0_k0.8 46 tries, 23 valid, right +0.034 s zone 5-10 m, 668 s
+[61/66] s22.5_g2.0_k0.8 34 tries, 0 valid, no pass, 930 s
+[62/66] s25.0_g2.0_k0.9 cached
+[63/66] s22.5_g2.0_k0.7 67 tries, 26 valid, right +0.057 s zone 5-12 m, 1257 s
+[64/66] s25.0_g1.0_k0.7 63 tries, 35 valid, right +0.114 s zone 2-9 m, 912 s
+[65/66] s25.0_g2.0_k0.8 30 tries, 0 valid, no pass, 672 s
+[66/66] s25.0_g2.0_k0.7 63 tries, 30 valid, right +0.038 s zone 7-11 m, 748 s
+Spline approximation: mean deviation 0.02m, maximum deviation 0.09m
+Spline approximation: mean deviation 0.02m, maximum deviation 0.09m

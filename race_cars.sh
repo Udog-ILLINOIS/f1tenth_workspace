@@ -8,6 +8,13 @@
 #   --only=K: race car K alone (solo run: only driver K's stack drives, the other cars stand still with zero
 #   throttle), e.g. to record each car without the others' load on the host; ghost_replay.py overlays runs
 #   ./race_cars.sh --solo [TRACK] [LAPS] ...: --only=1, then --only=2, ... back to back, then the replay
+#   --chain=package:launch.py (e.g. planning:predictive_race.launch.py): driver 1 runs that launch with the args
+#   given (detector:=oracle ...) on its design stack (STACK_DIR=<checkout>) instead of race.launch. --chain-track=NAME
+#   is driver 1's track (default: the positional track). Drivers 2+ get NO extra args: they race the positional track
+#   on the main stack, at --others-speed=S (default: speed). --car2=x,y,yaw places car 2 after the grid reset.
+#   e.g. STACK_DIR=<design worktree> ./race_cars.sh porto --chain-track=porto_odom_trial --chain=planning:predictive_race.launch.py \
+#          3 --others-speed=0.3 --car2=0.949,-0.841,-1.571 speed:=1.0 detector:=oracle sim_only:=true \
+#          oracle_truth_source:=ctl oracle_ctl_host:=host.docker.internal
 #   start: with Ghost on (no contact, lidars not seeing the cars), every car starts exactly on car 1's spot
 #   (--grid: the grid slots instead); otherwise always the grid slots
 # Needs: the sim (one car, or --cars N: ./autodrive.sh sim --cars 2 [--ghost 1]) and every driver up
@@ -22,11 +29,21 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")" && pwd)"
 ctl() { "$root/autodrive.sh" ctl "$@"; }
 json() { python3 -c "import json,sys; d=json.load(sys.stdin); print($1)"; }
+# --chain flags are read first: with --chain, STACK_DIR (the design stack) is driver 1's only, so every
+# driver_env.sh source for a driver k>=2 must drop it (unstack k)
+chain= chain_track= others_speed= car2=
+for a in "$@"; do case "$a" in
+  --chain=*) chain=${a#*=} ;; --chain-track=*) chain_track=${a#*=} ;;
+  --others-speed=*) others_speed=${a#*=} ;; --car2=*) car2=${a#*=} ;; esac; done
+unstack() { [ -z "$chain" ] || [ "$1" = 1 ] || unset STACK_DIR; }
+if [ -z "$chain" ] && { [ -n "$chain_track" ] || [ -n "$others_speed" ]; }; then
+  echo "--chain-track and --others-speed only apply with --chain=package:launch.py" >&2; exit 1
+fi
 
 cars=$(ctl cars | json "len(d['cars'])")
 [ "$cars" -ge 1 ] || { echo "the sim reports no car (ctl cars): is it up?" >&2; exit 1; }   # 1 car: a solo race with the same logging
 for k in $(seq 1 "$cars"); do   # car_connected (autodrive/driver_env.sh) for each driver
-  ( source "$root/autodrive/driver_env.sh" "$k"; car_connected ) \
+  ( unstack "$k"; source "$root/autodrive/driver_env.sh" "$k"; car_connected ) \
     || { echo "car $k is not connected to its bridge: ./getup.sh$([ $k = 1 ] || echo " --driver $k")" >&2; exit 1; }
 done
 
@@ -37,6 +54,7 @@ for a in "$@"; do
     --grid) grid=1 ;;
     --only=*) only=${a#*=} ;;
     --solo) solo=1 ;;
+    --chain=*|--chain-track=*|--others-speed=*|--car2=*) ;;   # read above
     avoid:=*) avoid=${a#*:=} ;;
     speed:=*|speed_scale:=*) speed=${a#*:=} ;;
     *) if [ -z "$track" ] && [ ${#args[@]} = 0 ] && [[ "$a" != *:=* && ! "$a" =~ ^[0-9]+$ ]]; then track=$a
@@ -79,7 +97,7 @@ save_out() {   # the race folder into data/ (once)
 # every racing driver's bridge must run on the sim's clock: a car-2 bridge started without use_sim_time ran
 # that car's whole stack on the wall clock through a day of races (2026-12-03)
 for k in $active; do
-  ( source "$root/autodrive/driver_env.sh" "$k"; "${compose[@]}" exec -T ros bash -c \
+  ( unstack "$k"; source "$root/autodrive/driver_env.sh" "$k"; "${compose[@]}" exec -T ros bash -c \
       "source /opt/ros/humble/setup.bash; ros2 param get /fast_bridge use_sim_time" 2>/dev/null ) | grep -q True \
     || { echo "driver $k's bridge is not on the sim's clock (no use_sim_time): stop it and run ./getup.sh --driver $k again" >&2; exit 1; }
 done
@@ -88,6 +106,7 @@ echo "== holding $cars cars and putting them on the grid"
 ctl hold >/dev/null
 ctl grid >/dev/null   # every car's reset pose on its grid slot (an earlier ghost race may have stacked them)
 for k in $(seq 1 "$cars"); do ctl resetcar "$k" >/dev/null; done
+[ -z "$car2" ] || ctl place 2 ${car2//,/ } >/dev/null   # --car2: car 2 where the chain test wants it (after the grid reset)
 # solo (--only): the parked cars are ghosts for the run, so the driving car neither hits nor sees them (a solid
 # car parked 0.2 m from the raceline was driven into, and MCL lost itself passing close to it, 2026-12-03)
 ghost_restore=
@@ -98,7 +117,8 @@ fi
 stacked=0
 # stack the cars on car 1's spot only when they cannot touch AND the lidars cannot see them: a lidar that
 # sees the other cars would start inside one and see a wall all around
-if [ $grid = 0 ] && ctl cars | json "d['ghost'] and not d['lidar_sees_cars']" | grep -q True; then
+# (not with --car2: the stack would overwrite car 2's chosen place)
+if [ $grid = 0 ] && [ -z "$car2" ] && ctl cars | json "d['ghost'] and not d['lidar_sees_cars']" | grep -q True; then
   pose=$(ctl cars | json "' '.join(str(d['cars'][0][k]) for k in ('x','y','yaw'))")
   for k in $(seq 2 "$cars"); do ctl place "$k" $pose >/dev/null; done
   stacked=1
@@ -117,7 +137,7 @@ sleep 2   # the bridges see the reset and settle before the stacks start
 pids=() recs=()
 # truth recorders (autodrive/truth_recorder.py, read-only): one per driver container, the stack's pose
 # estimate, wheel odometry and commands next to the sim's ground truth -> truth_driver<k>.csv
-rec_in() { ( source "$root/autodrive/driver_env.sh" "$1"; "${compose[@]}" exec -T ros bash -c "$2" ); }
+rec_in() { ( unstack "$1"; source "$root/autodrive/driver_env.sh" "$1"; "${compose[@]}" exec -T ros bash -c "$2" ); }
 start_recorders() {
   for k in $active; do
     rec_in "$k" "cat > /tmp/truth_recorder.py" < "$root/autodrive/truth_recorder.py"
@@ -153,8 +173,18 @@ start_recorders
 for k in $active; do
   drv=(); [ "$k" = 1 ] || drv=(--driver "$k")
   speed_arg=(); [ -n "$max" ] || speed_arg=(speed:="$speed")
-  RACE_CARS=1 "$root/go.sh" ${drv[@]+"${drv[@]}"} ${max:+$max} "$track" "$laps" ${speed_arg[@]+"${speed_arg[@]}"} \
-    avoid:="$avoid" ${args[@]+"${args[@]}"} > "$out/driver$k.log" 2>&1 < /dev/null &
+  if [ -n "$chain" ] && [ "$k" != 1 ] && [ -n "$others_speed" ]; then speed_arg=(speed:="$others_speed"); fi
+  # --chain: the chain's launch and its args go to driver 1 only (driver N's race.launch would reject them)
+  drv_args=(${args[@]+"${args[@]}"}); chain_env=(RACE_CARS=1)
+  if [ -n "$chain" ]; then
+    if [ "$k" = 1 ]; then chain_env+=("CHAIN_LAUNCH=${chain//:/ }"); else drv_args=(); fi
+  fi
+  # --chain-track is driver 1's track (mapped on its design stack); the positional track is the others' (the sim's)
+  drv_track=$track; if [ -n "$chain" ] && [ "$k" = 1 ]; then drv_track=${chain_track:-$track}; fi
+  # with --chain, STACK_DIR (the design stack) is driver 1's only: driver N races on the main stack's container
+  drv_env=(); if [ -n "$chain" ] && [ "$k" != 1 ]; then drv_env=(-u STACK_DIR); fi   # as unstack
+  env ${drv_env[@]+"${drv_env[@]}"} "${chain_env[@]}" "$root/go.sh" ${drv[@]+"${drv[@]}"} ${max:+$max} "$drv_track" "$laps" ${speed_arg[@]+"${speed_arg[@]}"} \
+    avoid:="$avoid" ${drv_args[@]+"${drv_args[@]}"} > "$out/driver$k.log" 2>&1 < /dev/null &
   pids[$k]=$!   # indexed by car
   echo "== driver $k starting (log: $out/driver$k.log)"
 done

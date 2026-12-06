@@ -1,0 +1,24 @@
+{
+  "attack": [
+    ["Default: dive the inside of hairpin 1.", "Follow down the straight, move right late and be alongside by the braking point. The pass is done by 8.3–9.5 m for a median 0.015 s lost. It is the only pass found against a car just 11 % slower, and it works at every speed difference."],
+    ["Commit before the braking point.", "From 1 m behind when the leader reaches 7 m (the braking zone), no pass through hairpin 1 was found at any speed difference or on any of the leader's lines."],
+    ["Down the straight in the right lane, only with +25 % or more.", "It completes on the straight (2.7–7.3 m), but costs a median 0.29 s."],
+    ["Around the outside of hairpin 1, with +25 % or more.", "It completes on the exit (12.6–14.4 m) for about 0.17 s. This is also what remains when the leader covers the inside: then it costs 0.29–0.37 s with 12 cm of room at +25 % and only 1–5 cm at +43 %."],
+    ["Hairpin 2 and the sweeper are for big speed differences only.", "Outside of hairpin 2 only worked at +43 % (0.20 s). Sweeper passes cost 0.17–0.34 s. From the sweeper, a car 25 % faster gets by on the left (the sweeper's inside) for about 0.32 s, with 5–8 cm of room."],
+    ["If the leader swings wide, take the inside.", "Against the wide swing into hairpin 1, the inside pass costs only 0.01–0.04 s."]
+  ],
+  "defend": [
+    ["Cover the inside into hairpin 1, 0.65 m from the wall.", "It costs us about 0.015 s. Against +11 % no pass was found. Against +25 % the attacker is forced round the outside (0.29 s, 12 cm of room), and against +43 % it loses 0.37 s with 5 cm of room. On the raceline, that +43 % car passes on the inside for 0.06 s."],
+    ["Closing the inside harder (0.45 m) is not clearly better.", "It costs 0.03–0.04 s. The attacker's outside pass costs 0.31 s at +25 % and 0.23 s at +43 % but with only 1 cm of room. It is tighter for the attacker, but no slower."],
+    ["Don't hold the inside past the apex.", "It costs us 0.24–0.34 s. It even lets a car only 11 % faster past on the outside (0.17 s, 6 cm), where the 0.65 m cover left no pass."],
+    ["Never swing wide into hairpin 1.", "It costs us 0.35–0.50 s and opens the inside: the attacker passes there for 0.01–0.04 s. Into hairpin 2 the wide swing costs 0.19–0.24 s and gives up a right-side pass for 0.14–0.21 s."],
+    ["Into hairpin 2, stay on the raceline.", "From the sweeper the attacker needs +25 % and loses about 0.32–0.34 s passing on the left. Covering lines change that little: the 0.45 m cover costs us 0.06–0.08 s and lowers the attacker's cost to 0.24–0.26 s."],
+    ["Once you are 1 m ahead at the braking point, drive the raceline.", "From the hairpin 1 braking zone no pass was found at any speed difference, so a covering line buys nothing there. At the hairpin 2 braking zone, a car 25 % faster got by on the inside for 0.45 s with 6 cm of room."]
+  ],
+  "notes": [
+    ["Speed classes.", "+11 %, +25 % and +43 % are the attacker against a leader at 90, 80 and 70 % of the same line's timing."],
+    ["\"No pass\" is not proof.", "It means none of the zones tried gave a valid pass. Some were proven infeasible and the rest did not converge in 500 solver iterations. One result does not fit: at the hairpin 2 braking zone, +25 % passes but +43 % found nothing. Treat that +43 % cell as open."],
+    ["Room is beyond the margins.", "The figures are on top of the 0.115 m wall margin and the 5 cm gap kept between cars, so 1–5 cm means a near miss on a real car."],
+    ["No reactions, perfect control.", "Each car's line is fixed in advance and driven exactly. Real tracking and localization errors are several centimetres, so any route with under about 10 cm of room is risky in practice."]
+  ]
+}

@@ -1,0 +1,180 @@
+<title>Porto Overtaking Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a playbook first (two short lists), then the evidence: the track, attack cards, defence matrices with a sticky detail panel */
+:root {
+  --bg: #f5f6f4; --surface: #ffffff; --ink: #1c2321; --muted: #5d6a66; --rule: #d5dbd8;
+  --accent: #0f6b5c;
+  --g0: #d7efe2; --g0-ink: #145a37; --g1: #f3ecd2; --g1-ink: #6b5410; --g2: #f6dcd6; --g2-ink: #7c2a1c;
+  --none: #eceeed; --none-ink: #8a9592;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121715; --surface: #1a201e; --ink: #e3e9e6; --muted: #98a6a1; --rule: #2e3835; --accent: #5cc7b2;
+  --g0: #17392a; --g0-ink: #8fe0b4; --g1: #3a3218; --g1-ink: #e8cf7d; --g2: #42221c; --g2-ink: #f2a596;
+  --none: #1f2624; --none-ink: #6f7d78; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a201e; --ink: #e3e9e6; --muted: #98a6a1; --rule: #2e3835; --accent: #5cc7b2;
+  --g0: #17392a; --g0-ink: #8fe0b4; --g1: #3a3218; --g1-ink: #e8cf7d; --g2: #42221c; --g2-ink: #f2a596;
+  --none: #1f2624; --none-ink: #6f7d78; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.05; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent); }
+.eyebrow { font: 500 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+header { display: grid; gap: 12px; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+section { display: grid; gap: 16px; min-width: 0; }
+.book { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.book > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px; display: grid; gap: 12px; align-content: start; }
+.book ol, .book ul { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.book li::marker { font: 600 1rem var(--display); color: var(--accent); }
+.book b { font-weight: 600; }
+.notes-list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--muted); max-width: 90ch; }
+figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+figure img { width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+figcaption { font-size: .86rem; color: var(--muted); max-width: 80ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card p { font-size: .95rem; }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px 14px; margin: 0; }
+.kv div { display: grid; gap: 1px; }
+.kv dt { font: .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kv dd { margin: 0; font: 500 .9rem var(--mono); font-variant-numeric: tabular-nums; }
+.lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.starts { display: grid; gap: 28px; min-width: 0; }
+.start { display: grid; gap: 10px; min-width: 0; }
+.startgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 14px; align-items: start; }
+@media (max-width: 640px) { .startgrid { grid-template-columns: minmax(0, 1fr); } }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .82rem; }
+.matrix th { font: 600 .88rem var(--display); color: var(--muted); padding: 4px 6px; text-align: center; white-space: nowrap; }
+.matrix tbody th { text-align: left; padding-right: 10px; font-family: var(--body); font-weight: 600; color: var(--ink); font-size: .9rem; }
+.matrix .sub { display: block; font: 400 .7rem var(--mono); color: var(--muted); }
+.matrix td { padding: 2px; }
+.cell { display: grid; gap: 1px; width: 100%; min-width: 84px; border: 1px solid transparent; border-radius: 4px;
+  padding: 5px 6px; cursor: pointer; text-align: center; font: .78rem var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--none); }
+.cell .m { font-size: .68rem; opacity: .85; }
+.cell.g0 { background: var(--g0); color: var(--g0-ink); }
+.cell.g1 { background: var(--g1); color: var(--g1-ink); }
+.cell.g2 { background: var(--g2); color: var(--g2-ink); }
+.cell.none { color: var(--none-ink); cursor: default; }
+.cell:hover { border-color: var(--muted); }
+.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cell[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font: .78rem var(--mono); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; position: sticky; top: 16px; }
+@media (max-width: 960px) { .panel { position: static; } }
+.panel img { width: 100%; border-radius: 4px; background: #fff; }
+.side td, .side th { padding: 3px 12px 3px 0; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; font-family: var(--mono); }
+.side th { font: 600 .82rem var(--display); color: var(--muted); }
+.method { display: grid; gap: 10px; max-width: 84ch; font-size: .95rem; }
+.method p { max-width: none; }
+code { font: .85em var(--mono); background: var(--none); padding: 1px 4px; border-radius: 3px; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Offline study · porto_20261029_1617 · 2026-11-08</div>
+  <h1>Porto overtaking playbook</h1>
+  <p class="lede">Where to pass on porto, how much each pass costs, and which lines leave a faster car behind us only a tight route past, or none. Everything is computed with the TUM minimum-time vehicle model, with perfect control, localization and prediction and no reactions from either car. The attack figures come from __NATT__ computed passes, and the defence figures from __NDEF__ computed defending scenarios. Nothing was driven in AutoDRIVE.</p>
+</header>
+
+<section>
+  <h2>The playbook</h2>
+  <div class="book">
+    <div><h3>Attacking</h3><ol>
+__ATTACK_ITEMS__
+    </ol></div>
+    <div><h3>Defending</h3><ol>
+__DEFEND_ITEMS__
+    </ol></div>
+  </div>
+  <ul class="notes-list">
+__NOTES_ITEMS__
+  </ul>
+</section>
+
+<section>
+  <h2>The track</h2>
+  <figure><img src="plots/porto_features.png" alt="Porto map: the straight at the top runs left to right into hairpin 1 on the right, the sweeper runs back along the bottom into hairpin 2 on the left. Dots mark where each kind of pass completes."><figcaption>We drive clockwise: straight, hairpin 1 (a right-hander), the sweeper (a fast left), hairpin 2 (right). Both hairpins are limited by steering lock, not grip, so a car with more grip gains little there. Dots: where the best pass completed in each situation of the attack study, coloured by kind of pass.</figcaption></figure>
+</section>
+
+<section>
+  <h2>Attacking: the ways past</h2>
+  <p class="lede" style="font-size:.95rem">From the attack study: the car ahead drives the raceline at 90, 80 or 70 % of its speed, and we start 1 or 2 m behind it at 11 points around the lap. Each card groups the situations whose best pass is of that kind. Time lost is against the same stretch with no car ahead. Full case grid: <a href="__REF__">Porto overtake reference</a>.</p>
+  <div class="cards">
+__CARDS__
+  </div>
+</section>
+
+<section>
+  <h2>Defending: what each line leaves the car behind</h2>
+  <p class="lede" style="font-size:.95rem">We lead, and the faster car starts 1 m behind us (0.5 m bumper to bumper) on the raceline. We pick a line, and the attacker then gets its fastest route past us, if one exists. Columns: how much faster the attacker is. Each cell shows the time the attacker's best pass costs it, the side, and the least room it has anywhere on the way (to us or to the wall, beyond the 5 cm and wall margins). Under each line: what that line costs us at full pace.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--g0)"></i>closed: no stretch long enough to get alongside · no pass: no zone tried gave a pass</span>
+    <span><i class="sw" style="background:var(--g1)"></i>tight: under 10 cm of room or at least 0.3 s lost</span>
+    <span><i class="sw" style="background:var(--g2)"></i>open</span>
+  </div>
+  <div class="lab">
+    <div class="starts">
+__TABLES__
+    </div>
+    <div class="panel" id="panel" aria-live="polite">
+      <h3 id="p-title"></h3>
+      <img id="p-img" alt="">
+      <dl class="kv" id="p-kv"></dl>
+      <div class="scroll"><table class="side" id="p-sides"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <h2>How it was computed</h2>
+  <p><b>Both cars</b> are 0.50 × 0.27 m and use the vehicle model, tyre limits and wall margin of porto's raceline (<code>racecar.ini</code>): 0.115 m from car edge to wall, and 5 cm between the cars, both along and beside. Neither car reacts. A line is fixed in advance, and the other car plans against where that line will be at each moment.</p>
+  <p><b>Speed difference.</b> The faster car is the full model. The slower car drives its line at 90, 80 or 70 % of that line's own timing, so the faster car is 11, 25 or 43 % quicker. Scaling the faster car's grip instead does not work on porto: the hairpins need about 0.31 rad of steering plus about 0.2 rad of tyre slip, close to the 0.524 rad lock, so 56 % more grip gave only 6.7 % more speed. A car only a few percent faster cannot pass within two corners at all. From 1 m behind it must gain about 1.55 m, which at +5 % takes about 31 m of track.</p>
+  <p><b>Defensive lines.</b> Starting on the raceline at our speed, we solve our fastest line with the track narrowed on one side. <i>Inside closed</i> and <i>inside tight</i>: our centre stays within 0.45 or 0.65 m of the hairpin's inside wall, from 6 m before the apex (no earlier than 4 m after our start, with a 3 m ramp in) to the apex. The attacker needs 0.57 m there (0.25 m wall margin + 0.32 m to our centre), so 0.45 closes the inside and 0.65 leaves it 8 cm. <i>Inside through exit</i>: closed to 3 m past the apex, against a switchback. <i>Wide swing</i>: within 0.45 m of the outside wall until 2.5 m before the apex, then free (a late apex), only from the starts with a long approach. Every line ends back on the raceline at the raceline's speed. A line's cost is its time over the window minus our own unconstrained solve over the same window. The solver finds local optima, so costs within about ±0.05 s of zero (some come out slightly negative) mean the line costs nothing measurable.</p>
+  <p><b>The attacker's route</b> is the timed zone search of the attack study with roles swapped. For a side and a zone, it is behind us before the zone, beside us within it (our lateral band cut out of the track), and ahead after it. It is solved as one minimum-time segment and validated against our exact position at every moment. The fastest valid route per side is kept. <i>Room</i> is the least of its clearance to us while alongside and its clearance to the wall, beyond the margins. <i>Grip</i> is its peak combined acceleration relative to that of its own free line.</p>
+  <p><b>Limits.</b> These are upper bounds found by search, not proofs. A route may exist that the search missed, so "no pass" means none of the zones tried gave a pass: some were proven infeasible, and the rest did not converge within 500 solver iterations (passes that do converge take 60–160). "Closed" is stronger: no stretch of track was long enough to be alongside us at that speed difference. There is no reaction, prediction error or tracking error. The attacker always starts 1 m behind, on the raceline. Files: <code>data/porto_overtake_reference_20261107/</code> (<code>scripts/defend.py</code>, <code>defend/</code>, <code>defend_summary.json</code>, <code>csv/defend_summary.csv</code>).</p>
+</section>
+</div>
+<script>
+const D = __DETAIL__;
+const f3 = x => (x >= 0 ? '+' : '') + x.toFixed(3);
+const cm = x => x == null ? '—' : (100 * x).toFixed(0) + ' cm';
+function show(id) {
+  const d = D[id]; if (!d) return;
+  const c = d.c;
+  document.querySelectorAll('.cell[data-id]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'));
+  document.getElementById('p-title').textContent = d.title;
+  const img = document.getElementById('p-img'); img.src = d.img; img.alt = 'Our line and the attacker\'s routes: ' + d.title;
+  const kv = [['Our cost', f3(c.us_cost) + ' s']];
+  if (c.closed) kv.push(['Attacker', c.closed_note]);
+  else {
+    const b = c.best;
+    kv.push(['Attacker passes', c.best_side], ['Its time lost', f3(b.time_lost) + ' s'], ['Least room', cm(b.min_room)],
+            ['Gap to us alongside', cm(b.min_side_gap)], ['To the wall', cm(b.min_wall)],
+            ['Within 5 cm of a limit', b.squeeze_m.toFixed(1) + ' m'], ['Grip vs its free line', (100 * c.grip_rel).toFixed(0) + ' %'],
+            ['Alongside for', b.alongside_m.toFixed(1) + ' m']);
+  }
+  document.getElementById('p-kv').innerHTML = kv.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('');
+  const sides = Object.entries(c.sides);
+  document.getElementById('p-sides').innerHTML = sides.length ? '<thead><tr><th>Side</th><th>Time lost</th><th>Least room</th><th>Pass zone</th></tr></thead><tbody>' +
+    sides.map(([s, m]) => '<tr><td>' + s + '</td><td>' + f3(m.time_lost) + ' s</td><td>' + cm(m.min_room) + '</td><td>' + m.z0.toFixed(1) + '–' + m.z1.toFixed(1) + ' m</td></tr>').join('') + '</tbody>' : '';
+}
+document.querySelectorAll('.cell[data-id]').forEach(b => b.addEventListener('click', () => show(b.dataset.id)));
+if (__FIRST__) show(__FIRST__);
+</script>
