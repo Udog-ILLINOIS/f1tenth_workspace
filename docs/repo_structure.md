@@ -73,6 +73,8 @@ F1Tenth/  ───────────────────────�
 │   │       2026-12-06: pushed to the fork as backup branches (not PR'd): design/main f8a257b (FSDP planner,
 │   │         planner:=fsdp, spliner fixes), refiner/main de9e4b9 (planner registry), refiner/control_fixes 6d8cefb,
 │   │         refiner/review_fixes 7697820. Not yet folded onto fork main.
+│   │       fork branch car_baseline d5c73be (e193f05 + car preset, Ctrl-C stop burst, car pre-flight docs) ─► PR
+│   │         SIGRobotics #35 (2026-12-06; own branch at the user's request). design/tape_track (local): virtual walls.
 │   └── forzaeth/
 │       ├── autodrive_forzaeth/               your files, committed
 │       ├── race_stack/ ═══ submodule ═══════════════════► ForzaETH  (ros2-humble)  +2 fixes ──► ForzaETH/race_stack
